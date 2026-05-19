@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlenaMente — Nutrición & Fitness con Ciencia</title>
+<meta name="description" content="PlenaMente: nutrición basada en evidencia, fitness real y salud mental. Calculadora de calorías, recetas, buscador de alimentos, rutinas y más.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --green:#1D9E75;--green-light:#E1F5EE;--green-mid:#5DCAA5;--green-dark:#085041;--green-xd:#04342C;
+  --amber:#EF9F27;--amber-light:#FAEEDA;--amber-dark:#633806;
+  --purple:#7F77DD;--purple-light:#EEEDFE;--purple-dark:#3C3489;
+  --coral:#D85A30;--coral-light:#FAECE7;--coral-dark:#712B13;
+  --blue:#378ADD;--blue-light:#E6F1FB;--blue-dark:#0C447C;
+  --red:#FF0000;
+  --bg:#f7f9f6;--surface:#ffffff;--text:#1a1a18;--muted:#5F5E5A;--border:#D3D1C7;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:16px}
+a{text-decoration:none;color:inherit}
+img{max-width:100%}
+
+/* ===== NAV ===== */
+nav{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:200;padding:0 1.5rem}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--green-xd);display:flex;align-items:center;gap:6px}
+.logo-dot{width:8px;height:8px;background:var(--amber);border-radius:50%;display:inline-block}
+.nav-links{display:flex;gap:1.2rem;list-style:none;align-items:center}
+.nav-links a{font-size:13px;font-weight:500;color:var(--muted);transition:color .2s;white-space:nowrap}
+.nav-links a:hover{color:var(--green)}
+.nav-cta{background:var(--green)!important;color:#fff!important;padding:7px 16px;border-radius:20px}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:4px}
+@media(max-width:768px){
+  .nav-links{display:none;flex-direction:column;position:absolute;top:62px;left:0;right:0;background:var(--surface);border-bottom:1px solid var(--border);padding:16px;gap:.5rem}
+  .nav-links.open{display:flex}
+  .nav-toggle{display:block}
+}
+
+/* ===== HERO ===== */
+.hero{background:linear-gradient(135deg,#03281F 0%,#0A5940 55%,#1D9E75 100%);padding:88px 1.5rem 72px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 20% 80%,rgba(255,255,255,.04) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(239,159,39,.08) 0%,transparent 50%)}
+.hero-inner{max-width:800px;margin:0 auto;position:relative;z-index:1}
+.hero-tag{display:inline-block;background:rgba(255,255,255,.13);color:#fff;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:6px 16px;border-radius:20px;margin-bottom:22px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,6vw,4rem);font-weight:900;color:#fff;line-height:1.12;margin-bottom:18px}
+.hero h1 em{font-style:italic;color:var(--amber)}
+.hero p{font-size:17px;color:rgba(255,255,255,.78);max-width:520px;margin:0 auto 36px;line-height:1.8}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--amber);color:var(--amber-dark);padding:14px 28px;border-radius:30px;font-weight:700;font-size:15px;transition:transform .2s,opacity .2s;display:inline-block}
+.btn-primary:hover{transform:translateY(-2px);opacity:.9}
+.btn-outline{border:2px solid rgba(255,255,255,.4);color:#fff;padding:13px 26px;border-radius:30px;font-weight:500;font-size:15px;transition:border-color .2s;display:inline-block}
+.btn-outline:hover{border-color:#fff}
+.hero-stats{display:flex;gap:36px;justify-content:center;margin-top:56px;flex-wrap:wrap;padding-top:36px;border-top:1px solid rgba(255,255,255,.12)}
+.stat-n{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--amber)}
+.stat-l{font-size:12px;color:rgba(255,255,255,.6);margin-top:2px}
+
+/* ===== SECTIONS ===== */
+section{padding:72px 1.5rem}
+.container{max-width:1100px;margin:0 auto}
+.stag{display:inline-block;background:var(--green-light);color:var(--green-dark);font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:12px}
+.stag.am{background:var(--amber-light);color:var(--amber-dark)}
+.stag.pu{background:var(--purple-light);color:var(--purple-dark)}
+.stag.co{background:var(--coral-light);color:var(--coral-dark)}
+.stag.bl{background:var(--blue-light);color:var(--blue-dark)}
+.stag.yt{background:#fff0f0;color:#8B0000}
+.ptitle{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:900;margin-bottom:10px}
+.psub{color:var(--muted);font-size:15px;max-width:560px;line-height:1.7;margin-bottom:28px}
+.sci-badge{display:inline-flex;align-items:center;gap:6px;background:var(--amber-light);border:1px solid rgba(239,159,39,.3);color:var(--amber-dark);font-size:12px;padding:4px 12px;border-radius:20px;margin-bottom:8px}
+
+/* ===== CALCULADORA ===== */
+.calc-section{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start;margin-top:36px}
+@media(max-width:700px){.calc-grid{grid-template-columns:1fr}}
+.calc-form{background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:24px}
+.form-row{margin-bottom:16px}
+label{font-size:13px;font-weight:500;color:var(--muted);display:block;margin-bottom:5px}
+input[type=number],select{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:10px;font-size:14px;font-family:'DM Sans',sans-serif;background:var(--surface);color:var(--text)}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.radio-group{display:flex;gap:7px;flex-wrap:wrap}
+.radio-opt{flex:1;min-width:70px}
+.radio-opt input{display:none}
+.radio-opt label{display:block;text-align:center;padding:8px 5px;border:1px solid var(--border);border-radius:9px;font-size:13px;cursor:pointer;background:var(--surface);transition:all .2s}
+.radio-opt input:checked+label{background:var(--green);color:#fff;border-color:var(--green)}
+.calc-btn{width:100%;background:var(--green);color:#fff;border:none;padding:12px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;margin-top:6px;font-family:'DM Sans',sans-serif;transition:background .2s}
+.calc-btn:hover{background:var(--green-dark)}
+.calc-result{background:var(--green-xd);border-radius:16px;padding:24px;color:#fff;position:sticky;top:76px}
+.result-title{font-size:12px;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.result-kcal{font-family:'Playfair Display',serif;font-size:3.2rem;font-weight:900;color:var(--amber);line-height:1}
+.result-unit{font-size:14px;color:rgba(255,255,255,.6);margin-top:3px;margin-bottom:20px}
+.macros-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+.macro-card{background:rgba(255,255,255,.07);border-radius:9px;padding:10px;text-align:center}
+.macro-n{font-size:1.3rem;font-weight:600;color:var(--amber)}
+.macro-l{font-size:11px;color:rgba(255,255,255,.55);margin-top:2px}
+.result-note{font-size:11px;color:rgba(255,255,255,.45);line-height:1.7;border-top:1px solid rgba(255,255,255,.1);padding-top:14px}
+
+/* ===== MACROS ===== */
+.macros-tabs{display:flex;gap:7px;margin-bottom:28px;flex-wrap:wrap}
+.tab-btn{padding:9px 18px;border:1px solid var(--border);border-radius:20px;font-size:13px;font-weight:500;cursor:pointer;background:var(--surface);color:var(--muted);transition:all .2s;font-family:'DM Sans',sans-serif}
+.tab-btn.active{background:var(--green);color:#fff;border-color:var(--green)}
+.macro-panel{display:none}
+.macro-panel.active{display:block}
+.foods-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.food-card{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:15px;transition:transform .2s,box-shadow .2s}
+.food-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.06)}
+.food-icon{font-size:26px;margin-bottom:9px}
+.food-name{font-weight:600;font-size:14px;margin-bottom:3px}
+.food-kcal{font-size:11px;color:var(--green);font-weight:600;margin-bottom:5px}
+.food-details{font-size:11px;color:var(--muted);line-height:1.5}
+.food-badge{display:inline-block;background:var(--green-light);color:var(--green-dark);font-size:10px;padding:2px 7px;border-radius:8px;margin-top:5px}
+
+/* ===== VITAMINAS ===== */
+.vit-section{background:var(--surface)}
+.vit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin-top:36px}
+.vit-card{border:1px solid var(--border);border-radius:15px;padding:22px;position:relative;overflow:hidden}
+.vit-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px}
+.vit-d::before{background:var(--amber)}.vit-b12::before{background:var(--coral)}.vit-c::before{background:#E24B4A}.vit-mag::before{background:var(--green)}.vit-zinc::before{background:var(--blue)}.vit-om3::before{background:var(--purple)}
+.vit-letter{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;margin-bottom:3px}
+.vit-d .vit-letter{color:var(--amber)}.vit-b12 .vit-letter{color:var(--coral)}.vit-c .vit-letter{color:#E24B4A}.vit-mag .vit-letter{color:var(--green)}.vit-zinc .vit-letter{color:var(--blue)}.vit-om3 .vit-letter{color:var(--purple)}
+.vit-name{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:10px}
+.vit-desc{font-size:13px;line-height:1.7;margin-bottom:12px}
+.vit-sources h4{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:5px}
+.source-chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.chip{background:var(--bg);border:1px solid var(--border);font-size:11px;padding:3px 9px;border-radius:15px}
+.chip.supp{background:var(--amber-light);border-color:var(--amber);color:var(--amber-dark)}
+.study-ref{font-size:11px;color:var(--muted);margin-top:7px}
+.study-ref a{color:var(--green);font-weight:500}
+
+/* ===== SUPLEMENTOS ===== */
+.warn-box{background:var(--amber-light);border:1px solid var(--amber);border-radius:12px;padding:14px 18px;display:flex;align-items:start;gap:10px;margin-bottom:32px}
+.warn-box i{color:var(--amber);font-size:18px;margin-top:2px;flex-shrink:0}
+.warn-box p{font-size:13px;color:var(--amber-dark);line-height:1.6}
+.supp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.supp-card{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:22px}
+.supp-header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.supp-icon{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.si-g{background:var(--green-light)}.si-am{background:var(--amber-light)}.si-bl{background:var(--blue-light)}
+.supp-name{font-weight:700;font-size:16px}
+.supp-sub{font-size:11px;color:var(--muted)}
+.ev-bar{margin-bottom:12px}
+.ev-label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:3px}
+.bar-track{background:var(--bg);border-radius:10px;height:5px;overflow:hidden}
+.bar-fill{height:100%;border-radius:10px;background:var(--green)}
+.supp-desc{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:10px}
+.supp-dose{background:var(--green-light);border-radius:8px;padding:9px 13px;font-size:12px;color:var(--green-dark)}
+.supp-dose strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:1px}
+
+/* ===== RECETAS ===== */
+.pill-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:22px}
+.pill{padding:6px 14px;border:1px solid var(--border);border-radius:20px;font-size:13px;font-weight:500;cursor:pointer;background:var(--surface);color:var(--muted);transition:all .2s;font-family:'DM Sans',sans-serif}
+.pill.on{background:var(--green);color:#fff;border-color:var(--green)}
+.rec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:15px}
+.rec-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .2s}
+.rec-card:hover{transform:translateY(-3px)}
+.rec-emoji{font-size:44px;text-align:center;padding:22px;background:var(--bg)}
+.rec-body{padding:14px}
+.rec-name{font-weight:700;font-size:15px;margin-bottom:3px}
+.rec-meta{font-size:12px;color:var(--muted);margin-bottom:9px}
+.rec-macros{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.mac-pill{background:var(--bg);border-radius:7px;padding:5px;text-align:center}
+.mac-n{font-weight:700;font-size:13px;color:var(--green)}
+.mac-l{font-size:10px;color:var(--muted)}
+.badge-sm{display:inline-block;font-size:10px;font-weight:600;padding:2px 8px;border-radius:8px;margin-bottom:6px;background:var(--green-light);color:var(--green-dark)}
+.rec-detail{display:none;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;margin-top:18px}
+.rec-detail.on{display:block}
+.detail-steps{list-style:none;counter-reset:steps}
+.detail-steps li{counter-increment:steps;padding:9px 0 9px 40px;border-bottom:1px solid var(--border);font-size:13px;line-height:1.65;position:relative}
+.detail-steps li::before{content:counter(steps);position:absolute;left:0;top:9px;width:26px;height:26px;background:var(--green-light);color:var(--green-dark);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}
+.ingr-list{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.ingr{background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:4px 9px;font-size:12px}
+.close-btn{background:none;border:1px solid var(--border);border-radius:8px;padding:5px 12px;font-size:12px;cursor:pointer;color:var(--muted);font-family:'DM Sans',sans-serif;margin-bottom:14px}
+
+/* ===== BUSCADOR ===== */
+.buscador-section{background:var(--surface)}
+.search-row{display:flex;gap:9px;margin-bottom:18px;flex-wrap:wrap}
+.search-row input,.search-row select{flex:1;min-width:160px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;font-size:14px;background:var(--surface);color:var(--text);font-family:'DM Sans',sans-serif}
+.food-table{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface)}
+.food-row{display:grid;grid-template-columns:1fr auto auto auto auto;gap:8px;align-items:center;padding:9px 13px;border-bottom:1px solid var(--border);font-size:13px;transition:background .15s}
+.food-row:hover{background:var(--bg)}
+.food-row.header{font-weight:600;color:var(--muted);font-size:11px;background:var(--bg);border-radius:12px 12px 0 0}
+.fn{font-weight:500}.fc{font-size:11px;color:var(--muted)}
+.num{text-align:right;font-weight:600}
+.num.g{color:var(--green)}.num.am{color:#BA7517}.num.bl{color:var(--blue)}.num.r{color:#A32D2D}
+
+/* ===== RUTINAS ===== */
+.level-tabs{display:flex;gap:7px;margin-bottom:22px;flex-wrap:wrap}
+.lev-btn{padding:7px 18px;border:1px solid var(--border);border-radius:20px;font-size:13px;font-weight:500;cursor:pointer;background:var(--surface);color:var(--muted);font-family:'DM Sans',sans-serif;transition:all .2s}
+.lev-btn.on{background:var(--green);color:#fff;border-color:var(--green)}
+.lev-panel{display:none}
+.lev-panel.on{display:block}
+.routine-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:14px}
+.routine-day{font-weight:700;font-size:15px}
+.routine-focus{font-size:12px;color:var(--muted)}
+.ex-list{list-style:none;margin-top:12px}
+.ex-item{display:grid;grid-template-columns:1fr auto auto;gap:9px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px}
+.ex-item:last-child{border-bottom:none}
+.ex-name{font-weight:500}
+.ex-tip{font-size:11px;color:var(--muted)}
+.ex-badge{background:var(--bg);border-radius:6px;padding:3px 7px;font-size:11px;font-weight:600;color:var(--green-dark);white-space:nowrap}
+.prog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:16px}
+.prog-card{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:12px;text-align:center}
+.prog-n{font-weight:700;font-size:19px;color:var(--green)}
+.prog-l{font-size:11px;color:var(--muted)}
+.tip-box{background:var(--amber-light);border-radius:9px;padding:11px 15px;font-size:13px;color:var(--amber-dark);margin-top:10px;line-height:1.6}
+
+/* ===== SALUD MENTAL ===== */
+.mental-section{background:var(--bg)}
+.sleep-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:15px;margin-bottom:32px}
+.sleep-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px}
+.sleep-card-icon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.sleep-card h3{font-size:14px;font-weight:700;margin-bottom:7px}
+.sleep-card p{font-size:13px;color:var(--muted);line-height:1.65}
+.sleep-ref{font-size:11px;color:var(--muted);margin-top:8px;background:var(--bg);border-radius:7px;padding:5px 9px}
+.hygiene-box{background:var(--green-xd);border-radius:15px;padding:24px;margin-bottom:32px}
+.hygiene-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:16px}
+.hy-card{background:rgba(255,255,255,.06);border-radius:9px;padding:12px}
+.hy-title{font-size:12px;font-weight:600;color:var(--green-mid);margin-bottom:5px}
+.hy-desc{font-size:12px;color:rgba(255,255,255,.6);line-height:1.55}
+.cort-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:15px}
+.cort-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;transition:transform .15s}
+.cort-card:hover{transform:translateY(-2px)}
+.cort-header{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.cort-emoji{font-size:30px}
+.cort-name{font-weight:700;font-size:14px}
+.cort-badge{display:inline-block;font-size:10px;font-weight:600;padding:2px 8px;border-radius:8px}
+.cort-desc{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:8px}
+.cort-dose{background:var(--green-light);border-radius:7px;padding:7px 10px;font-size:11px;color:var(--green-dark);margin-bottom:6px}
+.cort-dose strong{display:block;font-size:10px;text-transform:uppercase;margin-bottom:1px}
+.cort-ref{font-size:10px;color:var(--muted)}
+.checklist-wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-bottom:18px}
+.chk-item{display:flex;align-items:center;gap:11px;padding:11px 14px;border:1px solid var(--border);border-radius:11px;cursor:pointer;background:var(--surface);transition:all .2s;user-select:none}
+.chk-box{width:26px;height:26px;border-radius:7px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+.chk-txt{font-size:13px;font-weight:500}
+.score-bar{background:var(--bg);border-radius:10px;padding:14px 18px;display:flex;align-items:center;gap:14px}
+.score-n{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--green);min-width:44px}
+.bar-wrap{flex:1}
+.bar-label{font-size:13px;font-weight:500;margin-bottom:5px}
+.bar-track{background:var(--border);border-radius:8px;height:7px;overflow:hidden}
+.bar-fill-anim{height:100%;border-radius:8px;background:var(--green);transition:width .4s,background .4s}
+
+/* ===== YOUTUBE ===== */
+.yt-section{background:linear-gradient(135deg,#03281F 0%,#0A5940 60%,#1a7a58 100%);padding:72px 1.5rem 0}
+.yt-inner{max-width:820px;margin:0 auto;text-align:center}
+.yt-tag{display:inline-flex;align-items:center;gap:7px;background:rgba(255,0,0,.15);border:1px solid rgba(255,0,0,.3);color:#FF6B6B;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:18px}
+.yt-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,4vw,2.6rem);font-weight:900;color:#fff;line-height:1.2;margin-bottom:12px}
+.yt-sub{font-size:15px;color:rgba(255,255,255,.7);max-width:500px;margin:0 auto 30px;line-height:1.7}
+.yt-player{position:relative;padding-bottom:56.25%;border-radius:16px 16px 0 0;overflow:hidden;border:2px solid rgba(255,255,255,.1);border-bottom:none;background:#000;cursor:pointer}
+.yt-thumb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.yt-play-btn{width:68px;height:68px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;animation:ytpulse 2s infinite}
+@keyframes ytpulse{0%{box-shadow:0 0 0 0 rgba(255,0,0,.5)}70%{box-shadow:0 0 0 16px rgba(255,0,0,0)}100%{box-shadow:0 0 0 0 rgba(255,0,0,0)}}
+.yt-play-btn i{color:#fff;font-size:28px;margin-left:4px}
+.yt-vid-title{font-size:16px;font-weight:700;color:#fff;margin-bottom:4px}
+.yt-vid-sub{font-size:12px;color:rgba(255,255,255,.5)}
+.yt-iframe{position:absolute;inset:0;width:100%;height:100%;display:none;border:none}
+.yt-admin{background:rgba(0,0,0,.5);padding:11px 20px;text-align:center}
+.yt-admin-inner{max-width:600px;margin:0 auto;display:flex;gap:7px;flex-wrap:wrap;justify-content:center;align-items:center}
+.yt-admin-inner input{flex:1;min-width:180px;padding:8px 12px;border-radius:7px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);color:#fff;font-size:13px;font-family:'DM Sans',sans-serif}
+.yt-admin-inner input::placeholder{color:rgba(255,255,255,.3)}
+.yt-admin-inner button{padding:8px 15px;background:var(--red);color:#fff;border:none;border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap}
+.yt-cta-wrap{background:#fff;padding:36px 24px}
+.yt-cta-inner{max-width:900px;margin:0 auto}
+.yt-cta-main{background:var(--red);border-radius:15px;padding:28px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.yt-cta-text h3{font-size:20px;font-weight:900;color:#fff;margin-bottom:5px}
+.yt-cta-text p{font-size:13px;color:rgba(255,255,255,.85);line-height:1.6;max-width:380px}
+.yt-btns{display:flex;flex-direction:column;gap:8px;flex-shrink:0}
+.yt-sub-btn{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#8B0000;padding:12px 22px;border-radius:25px;font-weight:700;font-size:14px;transition:transform .2s;white-space:nowrap}
+.yt-sub-btn:hover{transform:scale(1.03)}
+.yt-all-btn{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.2);color:#fff;padding:9px 18px;border-radius:25px;font-weight:500;font-size:13px;justify-content:center}
+.yt-reasons{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-bottom:24px}
+.yt-reason{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:15px}
+.yt-reason i{font-size:20px;color:var(--green);margin-bottom:7px;display:block}
+.yt-reason h4{font-size:13px;font-weight:700;margin-bottom:4px}
+.yt-reason p{font-size:12px;color:var(--muted);line-height:1.55}
+.upcoming-box{border:1px solid var(--border);border-radius:13px;overflow:hidden}
+.upcoming-header{background:var(--green-xd);padding:12px 18px;display:flex;align-items:center;gap:7px}
+.upcoming-item{display:flex;align-items:center;gap:12px;padding:11px 18px;border-bottom:1px solid var(--border);font-size:13px}
+.upcoming-item:last-child{border-bottom:none}
+.ui-icon{width:34px;height:34px;border-radius:7px;background:var(--green-light);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.share-strip{background:var(--green-light);border-top:1px solid rgba(29,158,117,.2);padding:18px 24px;text-align:center}
+.share-btns{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.share-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:18px;font-size:13px;font-weight:600;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;transition:opacity .2s}
+.share-btn:hover{opacity:.85}
+
+/* ===== FOOTER ===== */
+footer{background:var(--green-xd);color:rgba(255,255,255,.65);text-align:center;padding:28px 1.5rem;font-size:13px}
+footer strong{color:#fff}
+footer span{font-size:11px;display:block;margin-top:7px;color:rgba(255,255,255,.35)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">PlenaMente<div class="logo-dot"></div></div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#calculadora">Calculadora</a></li>
+      <li><a href="#macros">Alimentos</a></li>
+      <li><a href="#vitaminas">Vitaminas</a></li>
+      <li><a href="#suplementos">Suplementos</a></li>
+      <li><a href="#recetas">Recetas</a></li>
+      <li><a href="#rutinas">Rutinas</a></li>
+      <li><a href="#mental">Salud mental</a></li>
+      <li><a href="#youtube" class="nav-cta">▶ Canal</a></li>
+    </ul>
+    <button class="nav-toggle" onclick="document.getElementById('nav-links').classList.toggle('open')" aria-label="Menú">
+      <i class="ti ti-menu-2" style="font-size:22px;color:var(--muted)"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">🌿 Nutrición & Fitness basados en evidencia</div>
+    <h1>Come real,<br>vive <em>PlenaMente</em></h1>
+    <p>Ciencia aplicada a tu alimentación, tu entreno y tu bienestar mental. Sin mitos, sin suplementos innecesarios.</p>
+    <div class="hero-btns">
+      <a href="#calculadora" class="btn-primary">Calcular mis calorías</a>
+      <a href="#recetas" class="btn-outline">Ver recetas</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-n">+500</div><div class="stat-l">Estudios revisados</div></div>
+      <div class="stat"><div class="stat-n">100%</div><div class="stat-l">Comida real</div></div>
+      <div class="stat"><div class="stat-n">0</div><div class="stat-l">Suplementos obligatorios</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CALCULADORA -->
+<section class="calc-section" id="calculadora">
+  <div class="container">
+    <div class="stag">🔢 Herramienta gratuita</div>
+    <div class="ptitle">Calcula tus calorías diarias</div>
+    <p class="psub" style="margin-bottom:8px">Basada en la fórmula Mifflin-St Jeor, la más validada científicamente para estimar el metabolismo basal.</p>
+    <div class="sci-badge"><i class="ti ti-microscope"></i> Fórmula Mifflin-St Jeor — validada en 70+ estudios</div>
+    <div class="calc-grid">
+      <div class="calc-form">
+        <div class="form-row">
+          <label>Sexo biológico</label>
+          <div class="radio-group">
+            <div class="radio-opt"><input type="radio" name="sex" id="male" value="male" checked><label for="male">Hombre</label></div>
+            <div class="radio-opt"><input type="radio" name="sex" id="female" value="female"><label for="female">Mujer</label></div>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-row"><label>Edad (años)</label><input type="number" id="age" value="25" min="15" max="80"></div>
+          <div class="form-row"><label>Peso (kg)</label><input type="number" id="weight" value="70" min="40" max="200"></div>
+        </div>
+        <div class="form-row"><label>Altura (cm)</label><input type="number" id="height" value="175" min="140" max="220"></div>
+        <div class="form-row">
+          <label>Nivel de actividad</label>
+          <select id="activity">
+            <option value="1.2">Sedentario — sin ejercicio</option>
+            <option value="1.375">Ligero — 1-3 días/semana</option>
+            <option value="1.55" selected>Moderado — 3-5 días/semana</option>
+            <option value="1.725">Activo — 6-7 días intenso</option>
+            <option value="1.9">Muy activo — dobles sesiones</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Objetivo</label>
+          <div class="radio-group">
+            <div class="radio-opt"><input type="radio" name="goal" id="cut" value="-400"><label for="cut">Perder grasa</label></div>
+            <div class="radio-opt"><input type="radio" name="goal" id="maint" value="0" checked><label for="maint">Mantener</label></div>
+            <div class="radio-opt"><input type="radio" name="goal" id="bulk" value="300"><label for="bulk">Ganar músculo</label></div>
+          </div>
+        </div>
+        <button class="calc-btn" onclick="calcular()">Calcular mis macros</button>
+      </div>
+      <div class="calc-result">
+        <div class="result-title">Tu ingesta calórica diaria</div>
+        <div class="result-kcal" id="res-kcal">2,450</div>
+        <div class="result-unit">kcal / día</div>
+        <div class="macros-grid">
+          <div class="macro-card"><div class="macro-n" id="res-prot">184g</div><div class="macro-l">Proteína</div></div>
+          <div class="macro-card"><div class="macro-n" id="res-carb">245g</div><div class="macro-l">Carbos</div></div>
+          <div class="macro-card"><div class="macro-n" id="res-fat">68g</div><div class="macro-l">Grasas</div></div>
+        </div>
+        <div class="result-note">📌 Valores orientativos. Ajusta ±100-200 kcal cada 2 semanas según tu progreso real.<br><br>💡 Proteína: 1.6-2.2g/kg — meta-análisis Morton et al. (2018).</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MACROS -->
+<section id="macros">
+  <div class="container">
+    <div class="stag">🥗 Alimentos reales</div>
+    <div class="ptitle">Los mejores alimentos por macronutriente</div>
+    <p class="psub">Fuentes naturales primero. Sin polvos, sin procesados.</p>
+    <div class="macros-tabs">
+      <button class="tab-btn active" onclick="showTab('prot',this)">🥩 Proteínas</button>
+      <button class="tab-btn" onclick="showTab('carb',this)">🍚 Carbohidratos</button>
+      <button class="tab-btn" onclick="showTab('fat',this)">🥑 Grasas</button>
+    </div>
+    <div class="macro-panel active" id="panel-prot">
+      <div class="foods-grid">
+        <div class="food-card"><div class="food-icon">🥚</div><div class="food-name">Huevos enteros</div><div class="food-kcal">155 kcal/100g</div><div class="food-details">13g prot · 11g grasa · 1g carbs<br>B12, colina, selenio</div><span class="food-badge">Proteína completa</span></div>
+        <div class="food-card"><div class="food-icon">🍗</div><div class="food-name">Pechuga de pollo</div><div class="food-kcal">165 kcal/100g</div><div class="food-details">31g prot · 3.6g grasa · 0g carbs<br>Niacina, B6, fósforo</div><span class="food-badge">Alto en proteína</span></div>
+        <div class="food-card"><div class="food-icon">🐟</div><div class="food-name">Salmón salvaje</div><div class="food-kcal">208 kcal/100g</div><div class="food-details">20g prot · 13g grasa · 0g carbs<br>Omega-3, vitamina D, B12</div><span class="food-badge">⭐ Élite</span></div>
+        <div class="food-card"><div class="food-icon">🥩</div><div class="food-name">Carne de ternera</div><div class="food-kcal">250 kcal/100g</div><div class="food-details">26g prot · 15g grasa · 0g carbs<br>Hierro hemo, creatina, zinc</div><span class="food-badge">Hierro hemo</span></div>
+        <div class="food-card"><div class="food-icon">🧀</div><div class="food-name">Queso cottage</div><div class="food-kcal">98 kcal/100g</div><div class="food-details">11g prot · 4g grasa · 3g carbs<br>Caseína, calcio</div><span class="food-badge">Nocturno ideal</span></div>
+        <div class="food-card"><div class="food-icon">🫘</div><div class="food-name">Lentejas</div><div class="food-kcal">116 kcal/100g</div><div class="food-details">9g prot · 0.4g grasa · 20g carbs<br>Hierro, folato, fibra</div><span class="food-badge">Plant-based</span></div>
+      </div>
+    </div>
+    <div class="macro-panel" id="panel-carb">
+      <div class="foods-grid">
+        <div class="food-card"><div class="food-icon">🍠</div><div class="food-name">Boniato</div><div class="food-kcal">86 kcal/100g</div><div class="food-details">1.6g prot · 0.1g grasa · 20g carbs<br>Beta-caroteno, potasio, vit C</div><span class="food-badge">IG moderado</span></div>
+        <div class="food-card"><div class="food-icon">🌾</div><div class="food-name">Avena integral</div><div class="food-kcal">389 kcal/100g seca</div><div class="food-details">17g prot · 7g grasa · 66g carbs<br>Beta-glucanos, magnesio</div><span class="food-badge">⭐ Élite</span></div>
+        <div class="food-card"><div class="food-icon">🍚</div><div class="food-name">Arroz blanco</div><div class="food-kcal">130 kcal/100g cocido</div><div class="food-details">2.7g prot · 0.3g grasa · 28g carbs<br>Fácil digestión post-entreno</div><span class="food-badge">Post-workout</span></div>
+        <div class="food-card"><div class="food-icon">🫐</div><div class="food-name">Arándanos</div><div class="food-kcal">57 kcal/100g</div><div class="food-details">0.7g prot · 0.3g grasa · 14g carbs<br>Antocianinas, vitamina C</div><span class="food-badge">Antiinflamatorio</span></div>
+        <div class="food-card"><div class="food-icon">🍌</div><div class="food-name">Plátano maduro</div><div class="food-kcal">89 kcal/100g</div><div class="food-details">1.1g prot · 0.3g grasa · 23g carbs<br>Potasio, B6, triptófano</div><span class="food-badge">Pre-entreno</span></div>
+        <div class="food-card"><div class="food-icon">🥔</div><div class="food-name">Patata cocida</div><div class="food-kcal">87 kcal/100g</div><div class="food-details">1.9g prot · 0.1g grasa · 20g carbs<br>Potasio, almidón resistente</div><span class="food-badge">Almidón resistente</span></div>
+      </div>
+    </div>
+    <div class="macro-panel" id="panel-fat">
+      <div class="foods-grid">
+        <div class="food-card"><div class="food-icon">🥑</div><div class="food-name">Aguacate</div><div class="food-kcal">160 kcal/100g</div><div class="food-details">2g prot · 15g grasa · 9g carbs<br>MUFA, potasio, vit E, folato</div><span class="food-badge">⭐ Élite</span></div>
+        <div class="food-card"><div class="food-icon">🫒</div><div class="food-name">AOVE</div><div class="food-kcal">884 kcal/100g</div><div class="food-details">0g prot · 100g grasa · 0g carbs<br>Oleocantal, polifenoles</div><span class="food-badge">Mediterráneo</span></div>
+        <div class="food-card"><div class="food-icon">🥜</div><div class="food-name">Nueces</div><div class="food-kcal">654 kcal/100g</div><div class="food-details">15g prot · 65g grasa · 14g carbs<br>Omega-3 ALA, magnesio</div><span class="food-badge">Omega-3 vegetal</span></div>
+        <div class="food-card"><div class="food-icon">🐟</div><div class="food-name">Sardinas en aceite</div><div class="food-kcal">208 kcal/100g</div><div class="food-details">25g prot · 11g grasa · 0g carbs<br>EPA+DHA, calcio, vit D</div><span class="food-badge">DHA + EPA</span></div>
+        <div class="food-card"><div class="food-icon">🌻</div><div class="food-name">Semillas de chía</div><div class="food-kcal">486 kcal/100g</div><div class="food-details">17g prot · 31g grasa · 42g carbs<br>Omega-3, fibra soluble, calcio</div><span class="food-badge">Fibra + Omega-3</span></div>
+        <div class="food-card"><div class="food-icon">🥚</div><div class="food-name">Yemas de huevo</div><div class="food-kcal">322 kcal/100g</div><div class="food-details">16g prot · 27g grasa · 3.6g carbs<br>Colina, vitamina D, K2, luteína</div><span class="food-badge">Micronutrientes</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VITAMINAS -->
+<section class="vit-section" id="vitaminas">
+  <div class="container">
+    <div class="stag">🧬 Ciencia aplicada</div>
+    <div class="ptitle">Vitaminas clave en el fitness</div>
+    <p class="psub">Fuentes naturales primero, suplementación como apoyo cuando sea necesario.</p>
+    <div class="vit-grid">
+      <div class="vit-card vit-d"><div class="vit-letter">D</div><div class="vit-name">Vitamina D3 — La vitamina hormona</div><div class="vit-desc">Regula +200 genes. Clave para síntesis proteica muscular, función inmune y absorción de calcio. El 80% de la población española tiene déficit.</div><div class="vit-sources"><h4>Naturales</h4><div class="source-chips"><span class="chip">🐟 Salmón (360 UI/100g)</span><span class="chip">🥚 Yemas</span><span class="chip">☀️ Sol 20min/día</span></div><h4>Suplementación</h4><div class="source-chips"><span class="chip supp">1000-4000 UI D3 + K2</span></div></div><div class="study-ref">📚 Holick MF. N Engl J Med 2007 · <a href="https://pubmed.ncbi.nlm.nih.gov/17634462/" target="_blank">PubMed →</a></div></div>
+      <div class="vit-card vit-b12"><div class="vit-letter">B12</div><div class="vit-name">Vitamina B12 — Energía y músculo</div><div class="vit-desc">Indispensable para glóbulos rojos y metabolismo energético. Los veganos DEBEN suplementarla. No existe fuente vegetal fiable.</div><div class="vit-sources"><h4>Naturales</h4><div class="source-chips"><span class="chip">🥩 Hígado</span><span class="chip">🐟 Mejillones</span><span class="chip">🥛 Lácteos</span></div><h4>Suplementación</h4><div class="source-chips"><span class="chip supp">250-1000 mcg/día (veganos)</span></div></div><div class="study-ref">📚 Pawlak R. Nutr Rev 2013</div></div>
+      <div class="vit-card vit-c"><div class="vit-letter">C</div><div class="vit-name">Vitamina C — Recuperación y colágeno</div><div class="vit-desc">Cofactor de síntesis de colágeno (tendones, ligamentos). Mejora la absorción de hierro no-hemo de un 3% a un 67%.</div><div class="vit-sources"><h4>Naturales</h4><div class="source-chips"><span class="chip">🥦 Brócoli (89mg)</span><span class="chip">🫑 Pimiento rojo (128mg)</span></div><h4>Suplementación</h4><div class="source-chips"><span class="chip supp">200-500mg en déficit dietético</span></div></div><div class="study-ref">📚 Shaw G. Am J Clin Nutr 2017</div></div>
+      <div class="vit-card vit-mag"><div class="vit-letter">Mg</div><div class="vit-name">Magnesio — Sueño y fuerza</div><div class="vit-desc">Participa en +300 reacciones enzimáticas. Mejora la calidad del sueño, reduce el cortisol y es necesario para la síntesis de ATP.</div><div class="vit-sources"><h4>Naturales</h4><div class="source-chips"><span class="chip">🥬 Espinacas</span><span class="chip">🎃 Pepitas de calabaza</span><span class="chip">🍫 Cacao puro</span></div><h4>Suplementación</h4><div class="source-chips"><span class="chip supp">300-400mg bisglicinato</span></div></div><div class="study-ref">📚 Abbasi B. J Res Med Sci 2012</div></div>
+      <div class="vit-card vit-zinc"><div class="vit-letter">Zn</div><div class="vit-name">Zinc — Testosterona e inmunidad</div><div class="vit-desc">Necesario para la producción de testosterona y la función inmune. Atletas con sudoración intensa pueden necesitar mayor ingesta.</div><div class="vit-sources"><h4>Naturales</h4><div class="source-chips"><span class="chip">🦪 Ostras</span><span class="chip">🥩 Carne roja</span><span class="chip">🎃 Pepitas</span></div><h4>Suplementación</h4><div class="source-chips"><span class="chip supp">15-30mg gluconato en atletas</span></div></div><div class="study-ref">📚 Prasad AS. Nutrition 1996</div></div>
+      <div class="vit-card vit-om3"><div class="vit-letter">Ω3</div><div class="vit-name">Omega-3 EPA/DHA — Antiinflamatorio</div><div class="vit-desc">Reduce inflamación post-entreno, mejora sensibilidad a la insulina. Ratio Omega-6/Omega-3 occidental: 20:1 (debería ser 4:1).</div><div class="vit-sources"><h4>Naturales</h4><div class="source-chips"><span class="chip">🐟 Salmón, sardina, caballa</span><span class="chip">🥜 Nueces (ALA)</span></div><h4>Suplementación</h4><div class="source-chips"><span class="chip supp">1-3g EPA+DHA/día</span></div></div><div class="study-ref">📚 Calder PC. Ann Nutr Metab 2016</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SUPLEMENTOS -->
+<section id="suplementos">
+  <div class="container">
+    <div class="stag am">💊 Sin humos</div>
+    <div class="ptitle">Suplementación inteligente</div>
+    <p class="psub">La mayoría son innecesarios. Solo 3 tienen evidencia realmente sólida.</p>
+    <div class="warn-box">
+      <i class="ti ti-alert-triangle"></i>
+      <p><strong>Principio fundamental:</strong> ningún suplemento es indispensable. La proteína en polvo no tiene ventaja sobre el pollo, huevos o pescado. Si llegas a tu objetivo proteico con comida real, no necesitas ningún batido. Los suplementos complementan, nunca reemplazan.</p>
+    </div>
+    <div class="supp-cards">
+      <div class="supp-card"><div class="supp-header"><div class="supp-icon si-g"><i class="ti ti-bolt" style="color:var(--green);font-size:20px"></i></div><div><div class="supp-name">Creatina monohidrato</div><div class="supp-sub">El más estudiado del mundo</div></div></div><div class="ev-bar"><div class="ev-label"><span>Nivel de evidencia</span><span>98%</span></div><div class="bar-track"><div class="bar-fill" style="width:98%"></div></div></div><div class="supp-desc">Más de 700 estudios publicados. Aumenta los fosfatos de creatina muscular mejorando la potencia en esfuerzos intensos (+5-15%). Segura a largo plazo para hombres, mujeres y personas mayores.</div><div class="supp-dose"><strong>Dosis recomendada</strong>3-5g/día — monohidrato, siempre. No necesitas "carga".</div><p style="font-size:11px;color:var(--muted);margin-top:8px">📚 Rawson ES & Volek JS. J Strength Cond Res, 2003</p></div>
+      <div class="supp-card"><div class="supp-header"><div class="supp-icon si-am"><i class="ti ti-moon" style="color:var(--amber);font-size:20px"></i></div><div><div class="supp-name">Magnesio bisglicinato</div><div class="supp-sub">Sueño, estrés y fuerza</div></div></div><div class="ev-bar"><div class="ev-label"><span>Nivel de evidencia</span><span>85%</span></div><div class="bar-track"><div class="bar-fill" style="width:85%"></div></div></div><div class="supp-desc">La mayoría de la población occidental tiene déficit. El bisglicinato tiene la mejor biodisponibilidad. Mejora la calidad del sueño, reduce la presión arterial y es cofactor de +300 enzimas.</div><div class="supp-dose"><strong>Dosis recomendada</strong>300-400mg/noche — forma bisglicinato o malato.</div><p style="font-size:11px;color:var(--muted);margin-top:8px">📚 Abbasi B et al. J Res Med Sci, 2012</p></div>
+      <div class="supp-card"><div class="supp-header"><div class="supp-icon si-bl"><i class="ti ti-egg" style="color:var(--blue);font-size:20px"></i></div><div><div class="supp-name">Proteína en polvo</div><div class="supp-sub">Herramienta, no necesidad</div></div></div><div class="ev-bar"><div class="ev-label"><span>Nivel de evidencia</span><span>75%</span></div><div class="bar-track"><div class="bar-fill" style="width:75%;background:var(--blue)"></div></div></div><div class="supp-desc"><strong>Es comida, no magia.</strong> El whey es derivado del suero de leche. Es conveniente cuando no puedes llegar a tu proteína con alimentos reales, pero sin ventaja metabólica sobre el pollo o los huevos.</div><div class="supp-dose" style="background:var(--blue-light);color:var(--blue-dark)"><strong>¿Cuándo usarla?</strong>Solo si no alcanzas 1.6-2.2g/kg con comida real. Si lo logras, no la necesitas.</div><p style="font-size:11px;color:var(--muted);margin-top:8px">📚 Morton RW et al. Br J Sports Med, 2018</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- RECETAS -->
+<section style="background:var(--surface)" id="recetas">
+  <div class="container">
+    <div class="stag">🍽️ Cocina real</div>
+    <div class="ptitle">Recetas con comida real</div>
+    <p class="psub">Altas en proteína, fáciles de preparar y sin ultraprocesados.</p>
+    <div class="pill-row">
+      <button class="pill on" onclick="filterRec('all',this)">Todas</button>
+      <button class="pill" onclick="filterRec('deficit',this)">Déficit calórico</button>
+      <button class="pill" onclick="filterRec('volumen',this)">Volumen muscular</button>
+      <button class="pill" onclick="filterRec('rapida',this)">Menos de 15 min</button>
+      <button class="pill" onclick="filterRec('vegetal',this)">Plant-based</button>
+    </div>
+    <div class="rec-grid" id="rec-grid"></div>
+    <div class="rec-detail" id="rec-detail"></div>
+  </div>
+</section>
+
+<!-- BUSCADOR -->
+<section class="buscador-section" id="buscador">
+  <div class="container">
+    <div class="stag bl">🔍 Base de datos</div>
+    <div class="ptitle">Buscador de alimentos</div>
+    <p class="psub">+55 alimentos con calorías, proteínas, carbos y grasas por 100g.</p>
+    <div class="search-row">
+      <input type="text" id="food-search" placeholder="Busca un alimento... (ej: huevo, avena, salmón)" oninput="filterFoods()">
+      <select id="food-cat" onchange="filterFoods()">
+        <option value="">Todas las categorías</option>
+        <option value="Proteína animal">Proteína animal</option>
+        <option value="Proteína vegetal">Proteína vegetal</option>
+        <option value="Carbohidratos">Carbohidratos</option>
+        <option value="Frutas">Frutas</option>
+        <option value="Verduras">Verduras</option>
+        <option value="Grasas">Grasas saludables</option>
+        <option value="Lácteos">Lácteos</option>
+        <option value="Frutos secos">Frutos secos</option>
+      </select>
+    </div>
+    <div style="border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface)">
+      <div class="food-row header"><span>Alimento (por 100g)</span><span class="num">Kcal</span><span class="num g">Prot</span><span class="num am">Carbs</span><span class="num bl">Grasa</span></div>
+      <div id="food-body"></div>
+    </div>
+    <div style="margin-top:8px;font-size:12px;color:var(--muted)" id="food-count"></div>
+  </div>
+</section>
+
+<!-- RUTINAS -->
+<section id="rutinas">
+  <div class="container">
+    <div class="stag am">💪 Entrenamiento</div>
+    <div class="ptitle">Rutinas de entrenamiento</div>
+    <p class="psub">Programas estructurados para todos los niveles, basados en evidencia.</p>
+    <div class="level-tabs">
+      <button class="lev-btn on" onclick="showLev('prin',this)">🌱 Principiante</button>
+      <button class="lev-btn" onclick="showLev('inter',this)">⚡ Intermedio</button>
+      <button class="lev-btn" onclick="showLev('avan',this)">🔥 Avanzado</button>
+    </div>
+    <div class="lev-panel on" id="lev-prin"></div>
+    <div class="lev-panel" id="lev-inter"></div>
+    <div class="lev-panel" id="lev-avan"></div>
+  </div>
+</section>
+
+<!-- SALUD MENTAL -->
+<section class="mental-section" id="mental">
+  <div class="container">
+    <div style="background:var(--purple-dark);padding:44px 24px;border-radius:18px;text-align:center;margin-bottom:44px;position:relative;overflow:hidden">
+      <div style="position:relative;z-index:1;max-width:600px;margin:0 auto">
+        <div style="display:inline-block;background:rgba(255,255,255,.12);color:#fff;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:14px">🧠 Salud mental & rendimiento</div>
+        <div class="ptitle" style="color:#fff;margin-bottom:10px">Tu mente también necesita entrenarse</div>
+        <p style="font-size:14px;color:rgba(255,255,255,.72);line-height:1.8">El sueño, el estrés y el cortisol afectan directamente tu composición corporal, tu fuerza y tu bienestar. Sin gestionar esto, ninguna dieta ni rutina será suficiente.</p>
+        <div style="display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-top:28px;padding-top:28px;border-top:1px solid rgba(255,255,255,.12)">
+          <div style="text-align:center"><div style="font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:900;color:var(--amber)">7-9h</div><div style="font-size:11px;color:rgba(255,255,255,.55)">Sueño óptimo adultos</div></div>
+          <div style="text-align:center"><div style="font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:900;color:var(--amber)">+40%</div><div style="font-size:11px;color:rgba(255,255,255,.55)">Menos síntesis proteica sin sueño</div></div>
+          <div style="text-align:center"><div style="font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:900;color:var(--amber)">70%</div><div style="font-size:11px;color:rgba(255,255,255,.55)">GH se libera durmiendo</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="ptitle" style="margin-bottom:8px">El sueño es anabólico</div>
+    <p class="psub">Dormir mal una semana reduce la testosterona un 15% y dispara el cortisol. No hay suplemento que compense esto.</p>
+    <div class="sleep-cards">
+      <div class="sleep-card" style="border-top:3px solid var(--purple)"><div class="sleep-card-icon" style="background:var(--purple-light)"><i class="ti ti-brain" style="color:var(--purple);font-size:18px"></i></div><h3>Síntesis muscular</h3><p>El 70% de la hormona del crecimiento diaria se libera en fase N3 del sueño profundo. Sin sueño, sin recuperación muscular real.</p><div class="sleep-ref">📚 Van Cauter et al. Sleep, 2000</div></div>
+      <div class="sleep-card" style="border-top:3px solid var(--coral)"><div class="sleep-card-icon" style="background:var(--coral-light)"><i class="ti ti-moon" style="color:var(--coral);font-size:18px"></i></div><h3>Cortisol y grasa visceral</h3><p>Dormir menos de 6h eleva el cortisol matutino hasta un 37%, favoreciendo almacenamiento de grasa y catabolismo muscular.</p><div class="sleep-ref">📚 Leproult et al. Sleep, 1997</div></div>
+      <div class="sleep-card" style="border-top:3px solid var(--amber)"><div class="sleep-card-icon" style="background:var(--amber-light)"><i class="ti ti-bolt" style="color:var(--amber);font-size:18px"></i></div><h3>Rendimiento físico</h3><p>La privación de sueño reduce la fuerza máxima un 8% y aumenta el riesgo de lesión un 70%. Entrenar sin dormir bien es contraproducente.</p><div class="sleep-ref">📚 Fullagar et al. Sports Med, 2015</div></div>
+      <div class="sleep-card" style="border-top:3px solid var(--green)"><div class="sleep-card-icon" style="background:var(--green-light)"><i class="ti ti-apple" style="color:var(--green);font-size:18px"></i></div><h3>Hambre y saciedad</h3><p>Dormir mal aumenta la grelina (hambre) un 28% y reduce la leptina (saciedad) un 18%. Más antojos, peor adherencia a la dieta.</p><div class="sleep-ref">📚 Spiegel et al. Ann Intern Med, 2004</div></div>
+      <div class="sleep-card" style="border-top:3px solid var(--blue)"><div class="sleep-card-icon" style="background:var(--blue-light)"><i class="ti ti-dna" style="color:var(--blue);font-size:18px"></i></div><h3>Testosterona</h3><p>5h de sueño durante una semana reduce la testosterona un 10-15% en hombres jóvenes. No hay TRT que supla el sueño.</p><div class="sleep-ref">📚 Leproult & Van Cauter. JAMA, 2011</div></div>
+      <div class="sleep-card" style="border-top:3px solid var(--purple)"><div class="sleep-card-icon" style="background:var(--purple-light)"><i class="ti ti-heart" style="color:var(--purple);font-size:18px"></i></div><h3>Salud mental</h3><p>Durante el sueño REM el cerebro procesa emociones. La privación crónica multiplica por 2 el riesgo de depresión y ansiedad.</p><div class="sleep-ref">📚 Walker M. Why We Sleep, 2017</div></div>
+    </div>
+    <div class="hygiene-box">
+      <div style="font-size:16px;font-weight:700;color:#AFA9EC;margin-bottom:4px">🌙 Protocolo de higiene del sueño</div>
+      <p style="font-size:13px;color:rgba(255,255,255,.6);margin-bottom:0">6 hábitos respaldados por neurociencia del ritmo circadiano</p>
+      <div class="hygiene-grid">
+        <div class="hy-card"><div class="hy-title"><i class="ti ti-sun" style="font-size:13px"></i> Luz solar al despertar</div><div class="hy-desc">10-20 min de luz natural ancla tu ritmo circadiano y regula la melatonina nocturna.</div></div>
+        <div class="hy-card"><div class="hy-title"><i class="ti ti-device-mobile-off" style="font-size:13px"></i> Sin pantallas 60 min antes</div><div class="hy-desc">La luz azul suprime la melatonina hasta 3 horas. Usa modo nocturno o gafas anti-luz azul.</div></div>
+        <div class="hy-card"><div class="hy-title"><i class="ti ti-temperature" style="font-size:13px"></i> Habitación 18-20°C</div><div class="hy-desc">El descenso de temperatura corporal es necesario para iniciar el sueño profundo.</div></div>
+        <div class="hy-card"><div class="hy-title"><i class="ti ti-clock" style="font-size:13px"></i> Horario constante</div><div class="hy-desc">Mismo horario todos los días, incluso fin de semana. La consistencia regula tu reloj interno.</div></div>
+        <div class="hy-card"><div class="hy-title"><i class="ti ti-coffee-off" style="font-size:13px"></i> Sin cafeína tras las 14h</div><div class="hy-desc">Vida media de la cafeína: 5-7h. Un café a las 16h equivale a medio café a medianoche.</div></div>
+        <div class="hy-card"><div class="hy-title"><i class="ti ti-bath" style="font-size:13px"></i> Ducha tibia 1h antes</div><div class="hy-desc">Activa vasodilatación periférica, reduciendo la temperatura corporal interna.</div></div>
+      </div>
+    </div>
+    <div style="background:var(--coral-light);border:1px solid rgba(216,90,48,.2);border-radius:14px;padding:24px;margin-bottom:32px">
+      <div class="stag co" style="margin-bottom:10px">⚠️ El enemigo silencioso</div>
+      <div class="ptitle" style="margin-bottom:10px">Cortisol crónico elevado</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+        <p style="font-size:13px;color:var(--muted);line-height:1.8">El cortisol es normal en dosis agudas. El problema es el <strong style="color:var(--coral)">cortisol crónico</strong>: cuando el estrés no para, el cuerpo permanece en modo supervivencia.</p>
+        <p style="font-size:13px;color:var(--muted);line-height:1.8">Consecuencias: pérdida de masa muscular, grasa visceral, peor recuperación, insomnio, ansiedad y depresión. Se puede combatir con alimentación y hábitos.</p>
+      </div>
+    </div>
+    <div class="ptitle" style="margin-bottom:8px">Alimentos que reducen el cortisol</div>
+    <p class="psub">Nutrientes con evidencia sólida que modulan el eje HPA (hipotálamo-hipófisis-suprarrenal).</p>
+    <div class="pill-row" id="cort-pills">
+      <button class="pill on" onclick="filtCort('all',this)">Todos</button>
+      <button class="pill" onclick="filtCort('adaptogen',this)">Adaptógenos</button>
+      <button class="pill" onclick="filtCort('mineral',this)">Minerales</button>
+      <button class="pill" onclick="filtCort('antioxidant',this)">Antioxidantes</button>
+      <button class="pill" onclick="filtCort('gut',this)">Microbiota</button>
+    </div>
+    <div class="cort-grid" id="cort-grid"></div>
+    <div style="margin-top:28px">
+      <div class="ptitle" style="margin-bottom:16px">Tu checklist de salud diaria</div>
+      <div class="checklist-wrap" id="checklist-wrap"></div>
+      <div class="score-bar">
+        <div class="score-n" id="check-score">0/10</div>
+        <div class="bar-wrap">
+          <div class="bar-label" id="check-label">Marca los hábitos que ya tienes</div>
+          <div class="bar-track"><div class="bar-fill-anim" id="check-bar" style="width:0%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- YOUTUBE -->
+<div class="yt-section" id="youtube">
+  <div class="yt-inner">
+    <div class="yt-tag"><i class="ti ti-brand-youtube" style="font-size:15px"></i> Canal de YouTube</div>
+    <div class="yt-title">El contenido que nadie<br><em style="color:var(--green-mid);font-style:italic">te está contando</em></div>
+    <p class="yt-sub">Videos sin publicidad, sin suplementos patrocinados y sin mitos. Solo nutrición y fitness basados en ciencia real.</p>
+    <div class="yt-player" id="yt-player" onclick="playVideo()">
+      <div class="yt-thumb" id="yt-thumb">
+        <div style="text-align:center">
+          <div class="yt-play-btn"><i class="ti ti-player-play-filled"></i></div>
+          <div class="yt-vid-title" id="vid-title-display">▶ Haz clic para ver el último video</div>
+          <div class="yt-vid-sub" id="vid-sub-display">Introduce la URL de tu video para activar el reproductor</div>
+        </div>
+      </div>
+      <iframe id="yt-iframe" class="yt-iframe" allow="autoplay;encrypted-media" allowfullscreen></iframe>
+    </div>
+  </div>
+  <div class="yt-admin">
+    <div class="yt-admin-inner">
+      <input id="yt-url-in" type="text" placeholder="Pega la URL de tu video de YouTube...">
+      <input id="yt-title-in" type="text" placeholder="Título del video (opcional)">
+      <button onclick="setVideo()"><i class="ti ti-upload"></i> Cargar video</button>
+    </div>
+    <div style="font-size:11px;color:rgba(255,255,255,.28);margin-top:5px">Panel de configuración — solo lo ves tú</div>
+  </div>
+</div>
+
+<div class="yt-cta-wrap">
+  <div class="yt-cta-inner">
+    <div class="yt-cta-main">
+      <div class="yt-cta-text" style="flex:1;min-width:200px">
+        <h3>¿Te ha aportado valor?</h3>
+        <p>Suscríbete y activa la campanita 🔔 para recibir cada nuevo video. Es gratis y me ayuda a seguir creando contenido de calidad.</p>
+      </div>
+      <div class="yt-btns">
+        <a id="subscribe-btn" href="https://youtube.com" target="_blank" rel="noopener" class="yt-sub-btn"><i class="ti ti-brand-youtube" style="font-size:18px"></i> Suscribirme gratis</a>
+        <a id="channel-btn" href="https://youtube.com" target="_blank" rel="noopener" class="yt-all-btn"><i class="ti ti-external-link" style="font-size:14px"></i> Ver todos los videos</a>
+      </div>
+    </div>
+    <div style="background:var(--bg);border:1px solid var(--border);border-radius:11px;padding:14px 18px;margin-bottom:22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <i class="ti ti-settings" style="color:var(--muted);font-size:16px;flex-shrink:0"></i>
+      <div style="flex:1;min-width:160px">
+        <div style="font-size:11px;font-weight:600;color:var(--muted);margin-bottom:3px">URL de tu canal</div>
+        <input id="channel-url-in" type="text" placeholder="https://youtube.com/@tucanal" style="width:100%;padding:7px 11px;border:1px solid var(--border);border-radius:7px;font-size:13px;background:var(--surface);color:var(--text);font-family:'DM Sans',sans-serif">
+      </div>
+      <button onclick="setChannelUrl()" id="ch-save-btn" style="padding:8px 16px;background:var(--green);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif">Guardar</button>
+    </div>
+    <div class="yt-reasons">
+      <div class="yt-reason"><i class="ti ti-microscope"></i><h4>Basado en ciencia real</h4><p>Cada video viene con referencias científicas. Nada de mitos ni gurús.</p></div>
+      <div class="yt-reason"><i class="ti ti-ad-off"></i><h4>Sin patrocinios</h4><p>No me pagan por recomendar productos. Solo recomiendo lo que la evidencia respalda.</p></div>
+      <div class="yt-reason"><i class="ti ti-messages"></i><h4>Comunidad activa</h4><p>Respondo comentarios. Si tienes una duda, la contesto en el canal o en el próximo video.</p></div>
+      <div class="yt-reason"><i class="ti ti-trending-up"></i><h4>Para todos los niveles</h4><p>Desde el primer día en el gym hasta rutinas avanzadas. Hay algo para ti.</p></div>
+    </div>
+    <div class="upcoming-box">
+      <div class="upcoming-header"><i class="ti ti-calendar" style="color:var(--green-mid);font-size:15px"></i><span style="font-size:13px;font-weight:600;color:#fff">Próximos temas en el canal</span><span style="margin-left:auto;background:rgba(255,255,255,.1);color:rgba(255,255,255,.55);font-size:11px;padding:3px 9px;border-radius:9px">Suscríbete para no perdértelos</span></div>
+      <div class="upcoming-item"><div class="ui-icon"><i class="ti ti-egg" style="color:var(--green);font-size:15px"></i></div><span>La verdad sobre el ayuno intermitente — ¿realmente funciona para perder grasa?</span><span style="font-size:11px;background:var(--amber-light);color:var(--amber-dark);padding:3px 8px;border-radius:9px;white-space:nowrap;margin-left:auto">Pronto</span></div>
+      <div class="upcoming-item"><div class="ui-icon"><i class="ti ti-barbell" style="color:var(--green);font-size:15px"></i></div><span>Cómo estructurar una rutina si solo puedes entrenar 3 días a la semana</span><span style="font-size:11px;background:var(--amber-light);color:var(--amber-dark);padding:3px 8px;border-radius:9px;white-space:nowrap;margin-left:auto">Pronto</span></div>
+      <div class="upcoming-item"><div class="ui-icon"><i class="ti ti-moon" style="color:var(--green);font-size:15px"></i></div><span>Sueño y testosterona: por qué dormir mal destruye tus ganancias</span><span style="font-size:11px;background:var(--amber-light);color:var(--amber-dark);padding:3px 8px;border-radius:9px;white-space:nowrap;margin-left:auto">Pronto</span></div>
+      <div class="upcoming-item" style="border-bottom:none"><div class="ui-icon"><i class="ti ti-leaf" style="color:var(--green);font-size:15px"></i></div><span>Top 10 alimentos para bajar el cortisol que probablemente ya tienes en casa</span><span style="font-size:11px;background:var(--amber-light);color:var(--amber-dark);padding:3px 8px;border-radius:9px;white-space:nowrap;margin-left:auto">Pronto</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="share-strip">
+  <p style="font-size:14px;color:var(--green-dark);font-weight:500">Si este contenido te ha aportado algo, compártelo 🙌</p>
+  <div class="share-btns">
+    <button class="share-btn" style="background:#25D366;color:#fff" onclick="shareWA()"><i class="ti ti-brand-whatsapp" style="font-size:15px"></i> WhatsApp</button>
+    <button class="share-btn" style="background:#000;color:#fff" onclick="shareTwitter()"><i class="ti ti-brand-x" style="font-size:15px"></i> X / Twitter</button>
+    <button class="share-btn" style="background:var(--surface);color:var(--green-dark);border:1px solid var(--green)" onclick="copyLink()" id="copy-btn"><i class="ti ti-copy" style="font-size:15px"></i> Copiar enlace</button>
+  </div>
+</div>
+
+<footer>
+  <strong>PlenaMente</strong> — Nutrición & Fitness con Ciencia<br>
+  <span>La información de esta web es educativa. Consulta siempre con un profesional de la salud antes de realizar cambios en tu dieta o entrenamiento.</span>
+</footer>
+
+<script>
+// ===== CALCULADORA =====
+function calcular(){
+  const sex=document.querySelector('input[name="sex"]:checked').value;
+  const age=+document.getElementById('age').value;
+  const w=+document.getElementById('weight').value;
+  const h=+document.getElementById('height').value;
+  const act=+document.getElementById('activity').value;
+  const goal=+document.querySelector('input[name="goal"]:checked').value;
+  let bmr=sex==='male'?(10*w)+(6.25*h)-(5*age)+5:(10*w)+(6.25*h)-(5*age)-161;
+  let tdee=Math.round(bmr*act)+goal;
+  let prot=Math.round(w*2);
+  let fat=Math.round(tdee*0.25/9);
+  let carb=Math.max(Math.round((tdee-(prot*4)-(fat*9))/4),0);
+  document.getElementById('res-kcal').textContent=tdee.toLocaleString('es-ES');
+  document.getElementById('res-prot').textContent=prot+'g';
+  document.getElementById('res-carb').textContent=carb+'g';
+  document.getElementById('res-fat').textContent=fat+'g';
+}
+calcular();
+
+// ===== MACROS TABS =====
+function showTab(id,btn){
+  document.querySelectorAll('.macro-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ===== RECETAS =====
+const RECIPES=[
+  {id:1,emoji:'🥗',name:'Bowl de pollo y boniato',time:'25 min',kcal:420,p:38,c:42,f:9,tags:['deficit','volumen'],cat:'Alto en proteína',ingr:['150g pechuga de pollo','150g boniato','50g espinacas','½ aguacate','Aceite de oliva','Sal, pimienta, pimentón'],steps:['Hornea el boniato en dados a 200°C durante 20 min con aceite y pimentón.','Cocina la pechuga a la plancha con sal y pimienta (6-7 min por lado).','Corta el pollo en tiras y el aguacate en láminas.','Monta el bowl: espinacas de base, boniato, pollo y aguacate con un chorrito de AOVE.'],science:'La combinación proteína completa (pollo) + carbohidrato de IG moderado (boniato) es ideal post-entreno. El aguacate mejora la absorción de carotenoides de las espinacas.'},
+  {id:2,emoji:'🥣',name:'Overnight oats proteico',time:'5 min + reposo',kcal:380,p:28,c:45,f:9,tags:['deficit','rapida','volumen'],cat:'Pre-entreno',ingr:['80g avena integral','200ml leche desnatada','1 plátano','15g nueces','Canela'],steps:['Mezcla la avena con la leche en un tarro con tapa.','Añade canela y remueve bien.','Refrigera toda la noche (mínimo 6 horas).','Por la mañana, añade el plátano en rodajas y las nueces por encima.'],science:'La avena contiene beta-glucanos que reducen el pico de glucosa e insulina. Hidratos de liberación lenta + proteína = energía sostenida durante horas.'},
+  {id:3,emoji:'🐟',name:'Salmón al horno con verduras',time:'30 min',kcal:450,p:35,c:15,f:22,tags:['deficit','volumen'],cat:'Omega-3 | Vitamina D',ingr:['200g salmón salvaje','1 calabacín','1 pimiento rojo','1 cebolla','Aceite de oliva','Limón, ajo, eneldo'],steps:['Precalienta el horno a 180°C.','Corta las verduras, aliña con aceite, sal y ajo. Hornea 15 min.','Coloca el salmón encima, añade limón y eneldo. Hornea 12-15 min más.','Sirve con el jugo del horneado.'],science:'El salmón salvaje aporta hasta 2.5g de EPA+DHA por ración. La cocción al horno preserva mejor los ácidos grasos que la fritura.'},
+  {id:4,emoji:'🫘',name:'Dal de lentejas con cúrcuma',time:'35 min',kcal:320,p:18,c:48,f:6,tags:['vegetal','deficit'],cat:'Plant-based | Hierro',ingr:['200g lentejas rojas','1 lata tomate triturado','1 cebolla','2 dientes ajo','1 cdta cúrcuma','1 cdta comino','Jengibre fresco','Cilantro'],steps:['Sofríe cebolla y ajo en aceite 5 min.','Añade cúrcuma, comino y jengibre. Cocina 1 min.','Incorpora las lentejas y el tomate. Cubre con 400ml de agua.','Cocina 20-25 min. Sirve con cilantro y zumo de limón.'],science:'La pimienta negra aumenta la absorción de curcumina un 2000%. El zumo de limón triplica la absorción del hierro no-hemo de las lentejas.'},
+  {id:5,emoji:'🥚',name:'Tortilla proteica de avena',time:'10 min',kcal:280,p:26,c:22,f:7,tags:['deficit','rapida'],cat:'Desayuno proteico',ingr:['4 claras de huevo','2 huevos enteros','40g avena','½ plátano','Canela','Aceite de coco'],steps:['Mezcla claras, huevos, avena y canela. Bate bien.','Calienta aceite de coco en sartén a fuego medio.','Vierte la mezcla, cocina 3 min hasta que los bordes estén firmes.','Dobla y cocina 1 min más. Sirve con plátano.'],science:'Las claras aportan proteína de alto valor biológico sin las grasas de la yema. Los 2 huevos enteros aportan colina y vitamina D. La avena añade hidratos de absorción lenta.'},
+  {id:6,emoji:'🫙',name:'Yogur con frutos rojos y chía',time:'3 min',kcal:220,p:20,c:22,f:5,tags:['rapida','deficit'],cat:'Snack proteico',ingr:['200g yogur griego natural 0%','100g arándanos frescos','15g semillas de chía','10g nueces','1 cdta miel (opcional)'],steps:['Vierte el yogur en un bol.','Añade los arándanos, nueces troceadas y semillas de chía.','Mezcla suavemente. Añade miel si quieres un punto dulce.'],science:'El yogur griego aporta proteína de caseína (digestión lenta), ideal entre comidas. Los arándanos tienen el índice ORAC más alto entre frutas: potentes antioxidantes para reducir el daño oxidativo post-entreno.'},
+  {id:7,emoji:'🌮',name:'Wrap de pavo y hummus',time:'10 min',kcal:390,p:32,c:36,f:10,tags:['rapida','deficit'],cat:'Comida rápida real',ingr:['2 tortillas de trigo integral','120g pechuga de pavo','80g hummus casero','½ pepino','Tomate cherry','Canónigos','Pimentón'],steps:['Extiende el hummus sobre cada tortilla.','Coloca el pavo, pepino, tomates y canónigos.','Espolvorea pimentón. Enrolla apretando bien.','Corta en diagonal y consume fresco.'],science:'El hummus (garbanzos + tahini) aporta aminoácidos complementarios. Las tortillas integrales tienen IG más bajo gracias a la fibra.'},
+  {id:8,emoji:'🍲',name:'Arroz con ternera y verduras',time:'30 min',kcal:520,p:36,c:58,f:12,tags:['volumen'],cat:'Ganancia muscular',ingr:['150g ternera magra','150g arroz blanco','100g brócoli','1 zanahoria','2 dientes ajo','Salsa de soja','Jengibre'],steps:['Cocina el arroz. Reserva.','Saltea el ajo y jengibre en wok caliente 30 segundos.','Añade la ternera en tiras y cocina 4-5 min.','Incorpora las verduras, saltea 3-4 min. Añade salsa de soja y mezcla con el arroz.'],science:'La ternera aporta creatina natural (~5g/kg) e hierro hemo de alta biodisponibilidad. El arroz blanco post-entreno eleva la insulina facilitando la síntesis proteica muscular.'},
+];
+let activeRec=null;
+function renderRecipes(filter){
+  const g=document.getElementById('rec-grid');
+  const f=RECIPES.filter(r=>filter==='all'||r.tags.includes(filter));
+  g.innerHTML=f.map(r=>`<div class="rec-card" onclick="openRec(${r.id})"><div class="rec-emoji">${r.emoji}</div><div class="rec-body"><div class="badge-sm">${r.cat}</div><div class="rec-name">${r.name}</div><div class="rec-meta"><i class="ti ti-clock" style="font-size:12px"></i> ${r.time} · ${r.kcal} kcal</div><div class="rec-macros"><div class="mac-pill"><div class="mac-n">${r.p}g</div><div class="mac-l">Proteína</div></div><div class="mac-pill"><div class="mac-n">${r.c}g</div><div class="mac-l">Carbos</div></div><div class="mac-pill"><div class="mac-n">${r.f}g</div><div class="mac-l">Grasa</div></div></div></div></div>`).join('');
+  document.getElementById('rec-detail').classList.remove('on');
+  document.getElementById('rec-detail').innerHTML='';
+}
+function openRec(id){
+  const r=RECIPES.find(x=>x.id===id);
+  const d=document.getElementById('rec-detail');
+  d.innerHTML=`<button class="close-btn" onclick="document.getElementById('rec-detail').classList.remove('on')"><i class="ti ti-x"></i> Cerrar</button><div style="display:flex;align-items:center;gap:14px;margin-bottom:18px"><div style="font-size:42px">${r.emoji}</div><div><div class="badge-sm">${r.cat}</div><div style="font-size:18px;font-weight:700;margin:3px 0">${r.name}</div><div style="font-size:12px;color:var(--muted)"><i class="ti ti-clock"></i> ${r.time} · ${r.kcal} kcal | ${r.p}g prot · ${r.c}g carbs · ${r.f}g grasa</div></div></div><div style="margin-bottom:12px"><div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:7px">Ingredientes</div><div class="ingr-list">${r.ingr.map(i=>`<span class="ingr">${i}</span>`).join('')}</div></div><div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:7px">Elaboración</div><ol class="detail-steps">${r.steps.map(s=>`<li>${s}</li>`).join('')}</ol><div style="margin-top:14px;background:var(--green-light);border-radius:9px;padding:11px 14px;font-size:12px;color:var(--green-dark);line-height:1.65"><strong style="display:block;margin-bottom:3px">🔬 Por qué funciona:</strong>${r.science}</div>`;
+  d.classList.add('on');
+  setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),80);
+}
+function filterRec(f,btn){
+  document.querySelectorAll('.pill').forEach(p=>p.classList.remove('on'));
+  btn.classList.add('on');
+  renderRecipes(f);
+}
+renderRecipes('all');
+
+// ===== BUSCADOR =====
+const FOODS=[
+  {n:'Pechuga de pollo',cat:'Proteína animal',kcal:165,p:31,c:0,f:3.6},
+  {n:'Salmón salvaje',cat:'Proteína animal',kcal:208,p:20,c:0,f:13},
+  {n:'Atún claro (lata)',cat:'Proteína animal',kcal:116,p:26,c:0,f:1},
+  {n:'Ternera magra',cat:'Proteína animal',kcal:250,p:26,c:0,f:15},
+  {n:'Pechuga de pavo',cat:'Proteína animal',kcal:135,p:30,c:0,f:1.5},
+  {n:'Sardinas en lata',cat:'Proteína animal',kcal:208,p:25,c:0,f:11},
+  {n:'Bacalao',cat:'Proteína animal',kcal:82,p:18,c:0,f:0.7},
+  {n:'Huevo entero',cat:'Proteína animal',kcal:155,p:13,c:1,f:11},
+  {n:'Clara de huevo',cat:'Proteína animal',kcal:52,p:11,c:0.7,f:0.2},
+  {n:'Gambas',cat:'Proteína animal',kcal:99,p:21,c:0.9,f:1.1},
+  {n:'Cerdo lomo',cat:'Proteína animal',kcal:182,p:29,c:0,f:7},
+  {n:'Lentejas cocidas',cat:'Proteína vegetal',kcal:116,p:9,c:20,f:0.4},
+  {n:'Garbanzos cocidos',cat:'Proteína vegetal',kcal:164,p:9,c:27,f:2.6},
+  {n:'Alubias negras',cat:'Proteína vegetal',kcal:132,p:8.9,c:24,f:0.5},
+  {n:'Tofu firme',cat:'Proteína vegetal',kcal:144,p:17,c:2.8,f:8.7},
+  {n:'Edamame',cat:'Proteína vegetal',kcal:121,p:11,c:8.9,f:5.2},
+  {n:'Tempeh',cat:'Proteína vegetal',kcal:193,p:19,c:9.4,f:11},
+  {n:'Seitán',cat:'Proteína vegetal',kcal:370,p:75,c:14,f:2},
+  {n:'Avena integral',cat:'Carbohidratos',kcal:389,p:17,c:66,f:7},
+  {n:'Arroz blanco cocido',cat:'Carbohidratos',kcal:130,p:2.7,c:28,f:0.3},
+  {n:'Arroz integral cocido',cat:'Carbohidratos',kcal:111,p:2.6,c:23,f:0.9},
+  {n:'Boniato cocido',cat:'Carbohidratos',kcal:86,p:1.6,c:20,f:0.1},
+  {n:'Patata cocida',cat:'Carbohidratos',kcal:87,p:1.9,c:20,f:0.1},
+  {n:'Pan de centeno',cat:'Carbohidratos',kcal:259,p:8.5,c:48,f:3.3},
+  {n:'Quinoa cocida',cat:'Carbohidratos',kcal:120,p:4.4,c:21,f:1.9},
+  {n:'Pasta integral cocida',cat:'Carbohidratos',kcal:124,p:5,c:25,f:0.5},
+  {n:'Plátano maduro',cat:'Frutas',kcal:89,p:1.1,c:23,f:0.3},
+  {n:'Manzana',cat:'Frutas',kcal:52,p:0.3,c:14,f:0.2},
+  {n:'Arándanos',cat:'Frutas',kcal:57,p:0.7,c:14,f:0.3},
+  {n:'Fresas',cat:'Frutas',kcal:32,p:0.7,c:7.7,f:0.3},
+  {n:'Naranja',cat:'Frutas',kcal:47,p:0.9,c:12,f:0.1},
+  {n:'Kiwi',cat:'Frutas',kcal:61,p:1.1,c:15,f:0.5},
+  {n:'Piña natural',cat:'Frutas',kcal:50,p:0.5,c:13,f:0.1},
+  {n:'Espinacas',cat:'Verduras',kcal:23,p:2.9,c:3.6,f:0.4},
+  {n:'Brócoli',cat:'Verduras',kcal:34,p:2.8,c:7,f:0.4},
+  {n:'Coliflor',cat:'Verduras',kcal:25,p:1.9,c:5,f:0.3},
+  {n:'Zanahoria',cat:'Verduras',kcal:41,p:0.9,c:10,f:0.2},
+  {n:'Pimiento rojo',cat:'Verduras',kcal:31,p:1,c:6,f:0.3},
+  {n:'Tomate',cat:'Verduras',kcal:18,p:0.9,c:3.9,f:0.2},
+  {n:'Calabacín',cat:'Verduras',kcal:17,p:1.2,c:3.1,f:0.3},
+  {n:'Champiñones',cat:'Verduras',kcal:22,p:3.1,c:3.3,f:0.3},
+  {n:'Pepino',cat:'Verduras',kcal:16,p:0.7,c:3.6,f:0.1},
+  {n:'Aguacate',cat:'Grasas saludables',kcal:160,p:2,c:9,f:15},
+  {n:'Aceite oliva virgen extra',cat:'Grasas saludables',kcal:884,p:0,c:0,f:100},
+  {n:'Nueces',cat:'Frutos secos',kcal:654,p:15,c:14,f:65},
+  {n:'Almendras',cat:'Frutos secos',kcal:579,p:21,c:22,f:50},
+  {n:'Anacardos',cat:'Frutos secos',kcal:553,p:18,c:30,f:44},
+  {n:'Semillas de chía',cat:'Frutos secos',kcal:486,p:17,c:42,f:31},
+  {n:'Semillas de lino',cat:'Frutos secos',kcal:534,p:18,c:29,f:42},
+  {n:'Yogur griego 0%',cat:'Lácteos',kcal:59,p:10,c:3.6,f:0.4},
+  {n:'Queso cottage',cat:'Lácteos',kcal:98,p:11,c:3.4,f:4.3},
+  {n:'Leche entera',cat:'Lácteos',kcal:61,p:3.2,c:4.8,f:3.3},
+  {n:'Queso parmesano',cat:'Lácteos',kcal:431,p:38,c:4,f:29},
+  {n:'Kéfir natural',cat:'Lácteos',kcal:61,p:3.4,c:4.8,f:3.3},
+  {n:'Requesón',cat:'Lácteos',kcal:74,p:12,c:2.9,f:1.5},
+];
+function filterFoods(){
+  const q=document.getElementById('food-search').value.toLowerCase();
+  const cat=document.getElementById('food-cat').value;
+  const filtered=FOODS.filter(f=>{
+    const mq=!q||f.n.toLowerCase().includes(q)||f.cat.toLowerCase().includes(q);
+    const mc=!cat||f.cat===cat;
+    return mq&&mc;
+  });
+  document.getElementById('food-body').innerHTML=filtered.map(f=>`<div class="food-row"><div><div class="fn">${f.n}</div><div class="fc">${f.cat}</div></div><span class="num">${f.kcal}</span><span class="num g">${f.p}g</span><span class="num am">${f.c}g</span><span class="num bl">${f.f}g</span></div>`).join('');
+  document.getElementById('food-count').textContent=`Mostrando ${filtered.length} de ${FOODS.length} alimentos`;
+}
+filterFoods();
+
+// ===== RUTINAS =====
+const ROUTINES={
+  prin:{title:'Principiante — Full Body 3 días/semana',desc:'Adaptación neurológica y aprendizaje técnico. 8-12 semanas. Basado en el principio de sobrecarga progresiva.',stats:[{n:'3',l:'días/semana'},{n:'45-60',l:'min/sesión'},{n:'8-10',l:'semanas'},{n:'2-3 min',l:'descanso'}],tip:'En principiantes, la mayor ganancia de fuerza inicial es neurológica, no muscular. No aumentes el peso hasta dominar la técnica perfectamente.',days:[{day:'Día A — Full Body',focus:'Empuje + tirón + piernas',ex:[{n:'Sentadilla goblet',s:'3x10-12',tip:'Pies separados altura hombros'},{n:'Press de banca con mancuernas',s:'3x10-12',tip:'Codos a 45°, no a 90°'},{n:'Remo con mancuerna',s:'3x10-12',tip:'Rodilla apoyada en banco'},{n:'Press militar sentado',s:'3x10',tip:'Core activo, espalda neutra'},{n:'Plancha isométrica',s:'3x30seg',tip:'Cadera alineada con hombros'}]},{day:'Día B — Full Body',focus:'Bisagra + empuje + tirón',ex:[{n:'Peso muerto rumano',s:'3x10',tip:'Espalda recta, empuje de cadera'},{n:'Press inclinado mancuernas',s:'3x10-12',tip:'Inclinación 30-45°'},{n:'Jalón al pecho (máquina)',s:'3x10-12',tip:'Codos hacia las caderas'},{n:'Curl bíceps alterno',s:'3x12',tip:'Sin balanceo del torso'},{n:'Extensión tríceps polea',s:'3x12',tip:'Codos fijos a los lados'}]}]},
+  inter:{title:'Intermedio — Upper/Lower 4 días/semana',desc:'Cada músculo 2x/semana, lo óptimo según meta-análisis de Schoenfeld (2016). Mayor volumen total.',stats:[{n:'4',l:'días/semana'},{n:'60-75',l:'min/sesión'},{n:'12-16',l:'semanas'},{n:'90s-2min',l:'descanso'}],tip:'La frecuencia 2x/semana por músculo supera a 1x en hipertrofia. Esta división permite más volumen total sin comprometer la recuperación.',days:[{day:'Upper A — Empuje dominante',focus:'Pectoral, hombros, tríceps',ex:[{n:'Press banca barra',s:'4x6-8',tip:'Arco natural, pies en suelo'},{n:'Press militar de pie',s:'3x8-10',tip:'Glúteos activos para estabilizar'},{n:'Aperturas inclinadas',s:'3x12-15',tip:'Leve flexión en codo'},{n:'Extensiones tríceps cable',s:'3x12-15',tip:'Codos cerca del cuerpo'},{n:'Elevaciones laterales',s:'4x15',tip:'Control excéntrico total'}]},{day:'Lower A — Cuádriceps dominante',focus:'Cuádriceps, glúteos, pantorrillas',ex:[{n:'Sentadilla trasera',s:'4x6-8',tip:'Barra en trapecio, pecho arriba'},{n:'Prensa de piernas',s:'3x10-12',tip:'Rodillas no colapsen al centro'},{n:'Extensión cuádriceps máquina',s:'3x12-15',tip:'Contracción completa arriba'},{n:'Elevación de gemelos de pie',s:'4x15-20',tip:'Rango completo de movimiento'}]},{day:'Upper B — Tirón dominante',focus:'Espalda, bíceps, deltoides posterior',ex:[{n:'Dominadas asistidas',s:'4x6-8',tip:'Pecho hacia la barra'},{n:'Remo con barra',s:'4x8-10',tip:'Torso a 45°, codos junto al cuerpo'},{n:'Jalón agarre neutro',s:'3x10-12',tip:'Retracción escapular al inicio'},{n:'Curl martillo',s:'3x12',tip:'Rotación neutra del antebrazo'},{n:'Face pulls con cuerda',s:'4x15',tip:'Codos en línea con hombros'}]},{day:'Lower B — Isquiotibiales dominante',focus:'Isquiotibiales, glúteos, core',ex:[{n:'Peso muerto convencional',s:'4x4-6',tip:'Arranque desde suelo, espalda neutra'},{n:'Hip thrust con barra',s:'4x10-12',tip:'No hiperextensión lumbar'},{n:'Curl femoral tumbado',s:'3x12-15',tip:'Control total en la bajada'},{n:'Sentadilla búlgara',s:'3x10',tip:'Rodilla no sobrepase el pie'}]}]},
+  avan:{title:'Avanzado — PPL 6 días/semana',desc:'Push-Pull-Legs de alta frecuencia. Cada grupo 2x/semana. Para atletas con +2 años de entrenamiento consistente.',stats:[{n:'6',l:'días/semana'},{n:'75-90',l:'min/sesión'},{n:'Sin límite',l:'progresión continua'},{n:'60-90s',l:'descanso hipertrofia'}],tip:'A este nivel, el descanso y la nutrición son tan importantes como el entreno. Sin 1.8-2.2g/kg de proteína y 7-9h de sueño, el volumen alto es contraproducente.',days:[{day:'Push (Lunes/Jueves)',focus:'Pectoral + hombros + tríceps',ex:[{n:'Press banca inclinado barra',s:'4x4-6',tip:'Movimiento principal del día'},{n:'Press banca plano mancuernas',s:'4x8-10',tip:'Baja controlado 3 segundos'},{n:'Press arnold',s:'3x10-12',tip:'Rotación completa del antebrazo'},{n:'Aperturas en cable bajo',s:'3x12-15',tip:'Énfasis en pectoral inferior'},{n:'Elevaciones laterales',s:'5x15-20',tip:'Drop set en última serie'},{n:'Tríceps en polea cuerda',s:'4x12-15',tip:'Separar la cuerda al final'}]},{day:'Pull (Martes/Viernes)',focus:'Espalda + bíceps + deltoides post.',ex:[{n:'Dominadas lastradas',s:'4x4-6',tip:'Lastre si haces +8 reps limpias'},{n:'Remo Pendlay',s:'4x6-8',tip:'Desde suelo cada repetición'},{n:'Remo en máquina agarre neutro',s:'3x10-12',tip:'Pausa 1 seg en contracción'},{n:'Curl araña',s:'4x10-12',tip:'Banco inclinado 45°, pecho apoyado'},{n:'Curl en polea baja',s:'3x15',tip:'Estiramiento completo abajo'},{n:'Reverse fly máquina',s:'4x15-20',tip:'Peso muy ligero, mente-músculo'}]},{day:'Legs (Miércoles/Sábado)',focus:'Piernas completo',ex:[{n:'Sentadilla trasera',s:'5x3-5',tip:'Día miércoles: fuerza máxima'},{n:'Peso muerto rumano',s:'4x8-10',tip:'Siente el estiramiento en isquios'},{n:'Prensa de piernas (pausa)',s:'3x12',tip:'2 segundos de pausa abajo'},{n:'Hip thrust con barra',s:'4x12-15',tip:'Squeeze glúteo 2 seg arriba'},{n:'Curl femoral sentado',s:'3x12-15',tip:'Cabeza larga vs tumbado'},{n:'Elevación gemelos sentado',s:'5x20',tip:'Pausa 2 seg en la bajada'}]}]},
+};
+function showLev(id,btn){
+  document.querySelectorAll('.lev-btn').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('.lev-panel').forEach(p=>p.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('lev-'+id).classList.add('on');
+}
+function renderRoutine(key,panelId){
+  const R=ROUTINES[key];
+  const p=document.getElementById(panelId);
+  p.innerHTML=`<div style="margin-bottom:18px"><div style="font-size:17px;font-weight:700;margin-bottom:4px">${R.title}</div><div style="font-size:13px;color:var(--muted);margin-bottom:14px">${R.desc}</div><div class="prog-grid">${R.stats.map(s=>`<div class="prog-card"><div class="prog-n">${s.n}</div><div class="prog-l">${s.l}</div></div>`).join('')}</div><div class="tip-box">💡 ${R.tip}</div></div>${R.days.map(d=>`<div class="routine-card"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><div><div class="routine-day">${d.day}</div><div class="routine-focus">${d.focus}</div></div><span style="background:var(--green-light);color:var(--green-dark);font-size:11px;font-weight:600;padding:3px 9px;border-radius:8px">${d.ex.length} ejercicios</span></div><ul class="ex-list">${d.ex.map(e=>`<li class="ex-item"><div><div class="ex-name">${e.n}</div><div class="ex-tip">${e.tip}</div></div><span class="ex-badge">${e.s}</span></li>`).join('')}</ul></div>`).join('')}<div style="margin-top:14px;background:var(--blue-light);border-radius:9px;padding:11px 14px;font-size:12px;color:var(--blue-dark);line-height:1.65">📚 Schoenfeld BJ (2010) <em>Mechanisms of Muscle Hypertrophy</em>. J Strength Cond Res · Kraemer & Ratamess (2004) <em>Fundamentals of Resistance Training</em>.</div>`;
+}
+renderRoutine('prin','lev-prin');
+renderRoutine('inter','lev-inter');
+renderRoutine('avan','lev-avan');
+
+// ===== CORTISOL FOODS =====
+const CORT_FOODS=[
+  {emoji:'🍫',name:'Cacao puro (>70%)',cat:'antioxidant',effect:'Reduce cortisol',mech:'Los flavonoides del cacao reducen los niveles de cortisol urinario. Un estudio de 2009 mostró reducción significativa tras 2 semanas en adultos con alto estrés.',dose:'20-40g cacao >70% / día',ref:'Martin et al. J Proteome Res, 2009'},
+  {emoji:'🫚',name:'Ashwagandha (KSM-66)',cat:'adaptogen',effect:'Adaptógeno potente',mech:'El extracto KSM-66 redujo el cortisol sérico un 27.9% en un RCT doble ciego. Es el adaptógeno con mayor nivel de evidencia disponible.',dose:'300-600mg extracto estandarizado',ref:'Chandrasekhar et al. Indian J Psychol Med, 2012'},
+  {emoji:'🫙',name:'Yogur y kéfir',cat:'gut',effect:'Microbiota = menos estrés',mech:'El eje intestino-cerebro regula el cortisol. Lactobacillus rhamnosus reduce la respuesta al estrés modulando el receptor GABA-B.',dose:'150-200g yogur griego o kéfir / día',ref:'Bravo et al. PNAS, 2011'},
+  {emoji:'🥬',name:'Espinacas y acelgas',cat:'mineral',effect:'Magnesio natural',mech:'El magnesio inhibe la ACTH que estimula la producción de cortisol. Las espinacas aportan 79mg de magnesio por 100g.',dose:'100-150g espinacas cocidas / día',ref:'Boyle et al. Nutrients, 2017'},
+  {emoji:'🎃',name:'Semillas de calabaza',cat:'mineral',effect:'Zinc + magnesio',mech:'Aportan 7.8mg de zinc y 262mg de magnesio por 100g. El zinc reduce directamente la actividad del eje HPA.',dose:'30g semillas de calabaza / día',ref:'Prasad AS. Nutrition, 1996'},
+  {emoji:'🍵',name:'Té verde matcha',cat:'antioxidant',effect:'L-teanina calmante',mech:'La L-teanina aumenta las ondas alfa cerebrales y reduce la respuesta al estrés agudo sin producir somnolencia.',dose:'1-2 tazas de matcha / día',ref:'Kimura et al. Biol Psychol, 2007'},
+  {emoji:'🐟',name:'Salmón y pescados grasos',cat:'antioxidant',effect:'Omega-3 antiinflamatorio',mech:'El EPA y DHA suprimen la producción de citoquinas pro-inflamatorias que amplifican la respuesta del cortisol.',dose:'2-3 raciones de 150g/semana',ref:'Kiecolt-Glaser et al. Brain Behav Immun, 2011'},
+  {emoji:'🫐',name:'Arándanos y frutos rojos',cat:'antioxidant',effect:'Antocianinas protectoras',mech:'Las antocianinas reducen el estrés oxidativo que acompaña al cortisol elevado. Menor cortisol post-ejercicio en atletas.',dose:'100-150g arándanos frescos / día',ref:'McLeay et al. J Int Soc Sports Nutr, 2012'},
+  {emoji:'🥑',name:'Aguacate',cat:'mineral',effect:'B6 + potasio + grasas',mech:'La B6 es cofactor de síntesis de serotonina y dopamina. El potasio regula la presión arterial en situaciones de estrés.',dose:'½ aguacate al día',ref:'Young SN. J Psychiatry Neurosci, 2007'},
+  {emoji:'🌾',name:'Avena integral',cat:'gut',effect:'Fibra + triptófano',mech:'La fibra beta-glucano alimenta la microbiota beneficiosa. El triptófano es precursor de la serotonina. Estabiliza glucemia y reduce el estrés metabólico.',dose:'70-80g avena / mañana',ref:'Slavin J. Nutrients, 2013'},
+  {emoji:'🧄',name:'Ajo y cebolla',cat:'adaptogen',effect:'Alicina reguladora',mech:'Los compuestos organosulfurados del ajo tienen efectos adaptogénicos y reducen los marcadores de estrés oxidativo.',dose:'1-2 dientes ajo / día',ref:'Bayan et al. Avicenna J Phytomed, 2014'},
+  {emoji:'🍌',name:'Plátano maduro',cat:'mineral',effect:'B6 + magnesio + dopamina',mech:'Alto contenido en vitamina B6 (0.4mg/100g) necesaria para la síntesis de dopamina. La dopamina contrarresta los efectos del cortisol en el cerebro.',dose:'1 plátano maduro / día',ref:'Young SN. J Psychiatry Neurosci, 2007'},
+];
+const catColors={adaptogen:{bg:'var(--purple-light)',tx:'var(--purple-dark)',label:'Adaptógeno'},mineral:{bg:'var(--green-light)',tx:'var(--green-dark)',label:'Mineral clave'},antioxidant:{bg:'var(--amber-light)',tx:'var(--amber-dark)',label:'Antioxidante'},gut:{bg:'var(--blue-light)',tx:'var(--blue-dark)',label:'Microbiota'}};
+let activeCortCat='all';
+function filtCort(cat,btn){
+  activeCortCat=cat;
+  document.querySelectorAll('#cort-pills .pill').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderCort();
+}
+function renderCort(){
+  const g=document.getElementById('cort-grid');
+  const filtered=CORT_FOODS.filter(f=>activeCortCat==='all'||f.cat===activeCortCat);
+  g.innerHTML=filtered.map(f=>{
+    const c=catColors[f.cat];
+    return `<div class="cort-card"><div class="cort-header"><div class="cort-emoji">${f.emoji}</div><div><div class="cort-name">${f.name}</div><span class="cort-badge" style="background:${c.bg};color:${c.tx}">${c.label}</span></div></div><div style="display:flex;align-items:center;gap:5px;margin-bottom:7px"><div style="width:7px;height:7px;border-radius:50%;background:var(--green);flex-shrink:0"></div><div style="font-size:12px;font-weight:600;color:var(--green-dark)">${f.effect}</div></div><div class="cort-desc">${f.mech}</div><div class="cort-dose"><strong>Dosis orientativa</strong>${f.dose}</div><div class="cort-ref">📚 ${f.ref}</div></div>`;
+  }).join('');
+}
+renderCort();
+
+// ===== CHECKLIST =====
+const CHECKS=[
+  {t:'Duermes 7-9 horas cada noche',i:'ti-moon'},
+  {t:'Expones tus ojos a luz solar al despertar',i:'ti-sun'},
+  {t:'Haces ejercicio al menos 3 días/semana',i:'ti-barbell'},
+  {t:'Comes al menos 1.6g de proteína por kg de peso',i:'ti-egg'},
+  {t:'Consumes verduras y frutas a diario',i:'ti-leaf'},
+  {t:'Evitas pantallas 1h antes de dormir',i:'ti-device-mobile-off'},
+  {t:'Bebes suficiente agua (30ml/kg peso)',i:'ti-droplet'},
+  {t:'Gestionas el estrés activamente',i:'ti-heart'},
+  {t:'Evitas el alcohol o lo minimizas',i:'ti-bottle-off'},
+  {t:'Tienes tiempo de descanso real sin obligaciones',i:'ti-armchair'},
+];
+let checked=new Set();
+function renderChecklist(){
+  const w=document.getElementById('checklist-wrap');
+  w.innerHTML=CHECKS.map((c,i)=>`<div class="chk-item" id="chk-${i}" onclick="toggleCheck(${i})"><div class="chk-box" id="chk-box-${i}"><i class="ti ${c.i}" style="font-size:13px;color:var(--muted)"></i></div><span class="chk-txt" id="chk-txt-${i}">${c.t}</span></div>`).join('');
+}
+function toggleCheck(i){
+  if(checked.has(i))checked.delete(i); else checked.add(i);
+  const el=document.getElementById('chk-'+i);
+  const box=document.getElementById('chk-box-'+i);
+  const txt=document.getElementById('chk-txt-'+i);
+  if(checked.has(i)){
+    el.style.background='var(--green-light)';el.style.borderColor='var(--green)';
+    box.style.background='var(--green)';box.style.borderColor='var(--green)';
+    box.innerHTML='<i class="ti ti-check" style="font-size:13px;color:#fff"></i>';
+    txt.style.color='var(--green-dark)';
+  } else {
+    el.style.background='var(--surface)';el.style.borderColor='var(--border)';
+    box.style.background='transparent';box.style.borderColor='var(--border)';
+    box.innerHTML=`<i class="ti ${CHECKS[i].i}" style="font-size:13px;color:var(--muted)"></i>`;
+    txt.style.color='var(--text)';
+  }
+  const n=checked.size,total=CHECKS.length;
+  document.getElementById('check-score').textContent=n+'/'+total;
+  const pct=Math.round(n/total*100);
+  const bar=document.getElementById('check-bar');
+  bar.style.width=pct+'%';
+  bar.style.background=n<=3?'#E24B4A':n<=6?'var(--amber)':'var(--green)';
+  const labels=['Empieza por lo básico: el sueño','Buen comienzo, sigue construyendo','Vas por buen camino','Estás haciendo un trabajo sólido','Muy por encima de la media','Nivel élite. ¡Sigue así!'];
+  document.getElementById('check-label').textContent=labels[Math.min(Math.floor(n/total*labels.length),labels.length-1)];
+}
+renderChecklist();
+
+// ===== YOUTUBE =====
+let ytId='';
+function getYTId(url){const m=url.match(/(?:youtu\.be\/|v=|embed\/)([^&?/\s]+)/);return m?m[1]:'';}
+function setVideo(){
+  const url=document.getElementById('yt-url-in').value.trim();
+  const title=document.getElementById('yt-title-in').value.trim();
+  const id=getYTId(url);
+  if(!id){alert('URL no válida. Usa: https://youtube.com/watch?v=XXXX');return;}
+  ytId=id;
+  document.getElementById('vid-title-display').textContent='▶ '+(title||'Último video del canal');
+  document.getElementById('vid-sub-display').textContent='Haz clic para reproducir';
+  document.getElementById('yt-iframe').style.display='none';
+  document.getElementById('yt-thumb').style.display='flex';
+}
+function playVideo(){
+  if(!ytId){alert('Primero introduce la URL de tu video en el panel de configuración.');return;}
+  document.getElementById('yt-iframe').src='https://www.youtube.com/embed/'+ytId+'?autoplay=1&rel=0&modestbranding=1';
+  document.getElementById('yt-iframe').style.display='block';
+  document.getElementById('yt-thumb').style.display='none';
+}
+function setChannelUrl(){
+  const url=document.getElementById('channel-url-in').value.trim();
+  if(!url)return;
+  document.getElementById('subscribe-btn').href=url;
+  document.getElementById('channel-btn').href=url;
+  const btn=document.getElementById('ch-save-btn');
+  btn.textContent='✓ Guardado';btn.style.background='var(--green-dark)';
+  setTimeout(()=>{btn.textContent='Guardar';btn.style.background='var(--green)';},2000);
+}
+function shareWA(){window.open('https://wa.me/?text='+encodeURIComponent('Descubrí esta web de nutrición y fitness basada en ciencia: PlenaMente 🌿 '+window.location.href),'_blank');}
+function shareTwitter(){window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent('Nutrición real, sin mitos ni suplementos innecesarios 💪 PlenaMente')+'&url='+encodeURIComponent(window.location.href),'_blank');}
+function copyLink(){
+  navigator.clipboard.writeText(window.location.href).then(()=>{
+    const b=document.getElementById('copy-btn');
+    b.innerHTML='<i class="ti ti-check" style="font-size:14px"></i> Copiado';
+    setTimeout(()=>{b.innerHTML='<i class="ti ti-copy" style="font-size:14px"></i> Copiar enlace';},2000);
+  }).catch(()=>{
+    const b=document.getElementById('copy-btn');
+    b.innerHTML='<i class="ti ti-check" style="font-size:14px"></i> Copiado';
+    setTimeout(()=>{b.innerHTML='<i class="ti ti-copy" style="font-size:14px"></i> Copiar enlace';},2000);
+  });
+}
+</script>
+</body>
+</html>
